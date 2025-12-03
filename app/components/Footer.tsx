@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#F0F0F0] pt-40 pb-16 relative">
 
-      {/* NEWSLETTER BLACK BANNER */}
+
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1240px] h-[180px] bg-black rounded-3xl px-10 py-10 flex items-center justify-between">
         <h2 className="text-white text-4xl font-black leading-tight">
           STAY UPTO DATE ABOUT <br /> OUR LATEST OFFERS
@@ -14,7 +14,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4 w-full max-w-sm">
           <div className="flex items-center bg-white text-black px-4 py-3 rounded-full">
-            <img src="/Frame (1).png" alt="mail" width={20} height={20} className="mr-3" />
+            <Image src="/frame(1).png" alt="mail" width={20} height={20} className="mr-3" />
             <input
               type="email"
               placeholder="Enter your email address"
@@ -28,11 +28,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* MAIN FOOTER — 1280px container */}
       <div className="mx-auto pt-30" style={{ width: '1280px' }}>
         <div className="flex justify-start items-start">
 
-          {/* SHOP.CO */}
+          
           <div style={{ width: '300px' }} className="flex-shrink-0 ">
             <h1 className="text-4xl font-black mb-4 text-black">SHOP.CO</h1>
             <p className="text-gray-600 mb-6">
@@ -47,7 +46,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 4 Columns */}
+   
           <div className="flex gap-6 ml-20">
             <div style={{ width: '200px' }}>
               <h3 className="font-bold text-black mb-4 ">COMPANY</h3>
@@ -93,7 +92,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* BOTTOM LINE */}
+    
       <div className="mx-auto mt-16 pt-8 flex items-center justify-between border-t border-gray-300" style={{ width: '1280px' }}>
         <p className="text-gray-600 text-sm">
           Shop.co © 2000-2023, All Rights Reserved

@@ -1,17 +1,38 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+interface CartItem {
+  id: string | number;
+  size?: string;
+  color?: string;
+  quantity: number;
+}
+
+interface AddToCartPayload {
+  id: string | number;
+  size?: string;
+  color?: string;
+}
+
+interface CartState {
+  items: CartItem[];
+}
+
+const initialState: CartState = {
+  items: [],
+};
 
 const cartSlice = createSlice({
   name: "cart",
-  initialState: {
-    items: [],
-  },
+  initialState,
   reducers: {
-    addToCart: (state, action) => {
+    addToCart: (state, action: PayloadAction<AddToCartPayload>) => {
       const item = action.payload;
 
-      // Agar mahsulot oldin bor bo‘lsa – quantity oshadi
-      const exist = state.items.find((i) => 
-        i.id === item.id && i.size === item.size && i.color === item.color
+      const exist = state.items.find(
+        (i) =>
+          i.id === item.id &&
+          i.size === item.size &&
+          i.color === item.color
       );
 
       if (exist) {
@@ -21,20 +42,18 @@ const cartSlice = createSlice({
       }
     },
 
-    increment: (state, action) => {
+    increment: (state, action: PayloadAction<string | number>) => {
       const item = state.items.find((i) => i.id === action.payload);
       if (item) item.quantity++;
     },
 
-    decrement: (state, action) => {
+    decrement: (state, action: PayloadAction<string | number>) => {
       const item = state.items.find((i) => i.id === action.payload);
       if (item && item.quantity > 1) item.quantity--;
     },
 
-    removeFromCart: (state, action) => {
-      state.items = state.items.filter(
-        (i) => i.id !== action.payload
-      );
+    removeFromCart: (state, action: PayloadAction<string | number>) => {
+      state.items = state.items.filter((i) => i.id !== action.payload);
     },
   },
 });

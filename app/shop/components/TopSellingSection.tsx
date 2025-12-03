@@ -6,8 +6,8 @@ import { getTopSelling } from "@/app/services/api";
 import { setTopSelling } from "../../redux/slices/productsSlice";
 import { addToCart } from "../../redux/slices/cartSlice";
 
-
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingCart } from "lucide-react";
 
 interface Product {
@@ -21,13 +21,15 @@ export default function TopSellingSection() {
   const dispatch = useDispatch();
   const topSelling = useSelector((state: any) => state.products.topSelling);
 
-  // 🟦 Siz qo'yadigan 4 ta local rasm (public ichida bo'lishi shart)
+  // 4 ta local rasm
   const localImages = [
     "/Frame 32 (1).png",
     "/Frame 33 (1).png",
     "/Frame 34 (1).png",
     "/Frame 38 (1).png",
   ];
+
+  const starSrc = "/Star 3.png";
 
   useEffect(() => {
     async function load() {
@@ -46,28 +48,29 @@ export default function TopSellingSection() {
   return (
     <section className="py-10 bg-white">
       <div className="container mx-auto px-6 ">
-
         {/* Title */}
         <div className="container mx-auto px-6 mb-12">
-    <h1 className="text-5xl font-black text-center text-black">
-      You might also like
-    </h1>
-  </div>
+          <h1 className="text-5xl font-black text-center text-black">
+            You might also like
+          </h1>
+        </div>
+
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
           {topSelling.map((item: Product, index: number) => (
             <div key={item.id} className="group">
-
               {/* Card */}
               <Link href={`/shop/${item.id}`}>
                 <div className="bg-[#f3f3f3] rounded-2xl p-5 shadow-md hover:shadow-xl h-[360px] flex flex-col justify-between transition cursor-pointer">
-
                   {/* Image */}
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-48 w-full object-contain rounded-xl"
-                  />
+                  <div className="relative h-48 w-full rounded-xl overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      style={{ objectFit: "contain" }}
+                    />
+                  </div>
 
                   <div>
                     {/* Title */}
@@ -77,16 +80,24 @@ export default function TopSellingSection() {
 
                     {/* Rating */}
                     <div className="flex items-center gap-1 my-2">
-                      <img src="/Star 3.png" className="w-5" />
-                      <img src="/Star 3.png" className="w-5" />
-                      <img src="/Star 3.png" className="w-5" />
-                      <img src="/Star 3.png" className="w-5" />
+                      {[...Array(4)].map((_, idx) => (
+                        <div key={idx} className="relative w-5 h-5">
+                          <Image
+                            src={starSrc}
+                            alt="star"
+                            fill
+                            style={{ objectFit: "contain" }}
+                          />
+                        </div>
+                      ))}
                       <span className="text-gray-700 text-sm ml-1">4.5/5</span>
                     </div>
 
                     {/* Price + chegirma (faqat 1-karta) */}
                     <div className="flex items-center gap-3 mt-2">
-                      <span className="text-2xl font-black text-black">${item.price}</span>
+                      <span className="text-2xl font-black text-black">
+                        ${item.price}
+                      </span>
 
                       {index === 0 && (
                         <>
@@ -100,7 +111,6 @@ export default function TopSellingSection() {
                       )}
                     </div>
                   </div>
-
                 </div>
               </Link>
 
@@ -112,13 +122,10 @@ export default function TopSellingSection() {
                 <ShoppingCart size={20} />
                 Add to Cart
               </button>
-
             </div>
           ))}
         </div>
-
       </div>
-  
     </section>
   );
 }
